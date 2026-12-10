@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyalsim"
+dynamic = ["version"]
+description = "Importa e simula diagramas de blocos exportados do AlSim — compatível com NumPy e python-control."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Almir Teixeira" }]
+keywords = ["control", "block-diagram", "simulation", "alsim", "numpy", "python-control"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "control>=0.9",
+    "matplotlib>=3.7",
+]
+
+[project.scripts]
+pyalsim = "pyalsim.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/almirteixeira/pyalsim"
+Repository = "https://github.com/almirteixeira/pyalsim"
+Issues = "https://github.com/almirteixeira/pyalsim/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[tool.hatch.version]
+path = "src/pyalsim/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyalsim"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/PLANEJAMENTO.md",
+    "/PLANEJAMENTO-PIPI.md",
+    "/uv.lock",
+    "**/.gitignore",
+    "/examples/saida",
+]
+
+[tool.ruff.lint]
+extend-select = ["UP", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,60 @@
+{
+  "blocks": [
+    {
+      "id": "ref",
+      "type": "step",
+      "x": 60,
+      "y": 120,
+      "w": 72,
+      "h": 56,
+      "flipped": false,
+      "params": { "time": 0, "initial": 0, "final": 1 }
+    },
+    {
+      "id": "err",
+      "type": "sum",
+      "x": 180,
+      "y": 122,
+      "w": 72,
+      "h": 56,
+      "flipped": false,
+      "signs": "+-"
+    },
+    {
+      "id": "pid1",
+      "type": "pid",
+      "x": 300,
+      "y": 120,
+      "w": 80,
+      "h": 60,
+      "params": { "kp": 8, "ki": 4, "kd": 2, "min": null, "max": null }
+    },
+    {
+      "id": "plant",
+      "type": "transfer",
+      "x": 430,
+      "y": 120,
+      "w": 120,
+      "h": 60,
+      "flipped": false,
+      "num": [1],
+      "den": [1, 2, 1]
+    },
+    {
+      "id": "y",
+      "type": "scope",
+      "x": 590,
+      "y": 100,
+      "w": 120,
+      "h": 80,
+      "params": { "name": "y" }
+    }
+  ],
+  "connections": [
+    { "from": "ref", "fromPort": 0, "to": "err", "toPort": 0, "waypoints": [] },
+    { "from": "plant", "fromPort": 0, "to": "err", "toPort": 1, "waypoints": [] },
+    { "from": "err", "fromPort": 0, "to": "pid1", "toPort": 0, "waypoints": [] },
+    { "from": "pid1", "fromPort": 0, "to": "plant", "toPort": 0, "waypoints": [] },
+    { "from": "plant", "fromPort": 0, "to": "y", "toPort": 0, "waypoints": [] }
+  ]
+}
