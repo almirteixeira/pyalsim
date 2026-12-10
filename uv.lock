@@ -1189,7 +1189,7 @@ wheels = [
 ]
 
 [[package]]
-name = "pyalsim"
+name = "pyalsimlib"
 source = { editable = "." }
 dependencies = [
     { name = "control" },

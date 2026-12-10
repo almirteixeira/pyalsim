@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pyalsim"
+name = "pyalsimlib"
 dynamic = ["version"]
 description = "Importa e simula diagramas de blocos exportados do AlSim — compatível com NumPy e python-control."
 readme = "README.md"

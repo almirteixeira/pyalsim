@@ -1,8 +1,16 @@
 # Planejamento — Publicação do `pyalsim` no PyPI
 
-> Escopo: levar a biblioteca ao `pip install pyalsim`. Só a parte de **conta/token**
+> Escopo: levar a biblioteca ao `pip install pyalsimlib`. Só a parte de **conta/token**
 > é manual (seção 3) — o resto (ajustes, build, checagens e upload) eu executo.
-> **Status (§2): ajustes executados e validados — falta só a sua conta/token.**
+> **Status (§2): ajustes executados — TestPyPI publicado com sucesso como `pyalsimlib`.
+> Falta só o upload no PyPI real.**
+
+> **Nome:** o nome `pyalsim` (e `alsim`) foram **rejeitados no TestPyPI** por
+> semelhança — o PyPI usa `ultranormalize_name` (remove `._-`, `l`/`i`→`1`, `o`→`0`) e
+> exige igualdade exata: `pyalsim` → `pya1s1m` colide com `py-aisim`; `alsim` → `a1s1m`
+> colide com `aisim`. Nome escolhido: **`pyalsimlib`** (livre nos dois índices), com
+> **import `pyalsim` preservado** (padrão pyyaml/yaml). Verificado por varredura dos
+> dois índices com o algoritmo real do warehouse.
 
 ---
 

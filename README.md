@@ -30,8 +30,11 @@ ct.nyquist(sys)
 ## Instalação
 
 ```bash
-pip install pyalsim
+pip install pyalsimlib
 ```
+
+> O pacote de distribuição se chama `pyalsimlib` (o nome `pyalsim` já existia no
+> PyPI); o import continua sendo `pyalsim`.
 
 ## Mapa de portas
 
